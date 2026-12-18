@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Atlas du corps humain</title>
-<meta name="claude:search" content="Atlas 3D interactif du corps humain pour le collège, en français et en arabe : dents et formule dentaire, appareils digestif, respiratoire, circulatoire et urinaire, système nerveux, squelette, muscles. On tourne le corps, on touche un organe pour lire son rôle, on suit un trajet, on observe des images rapprochées légendées et on se teste avec un quiz. Fond sombre, organes réalistes. Anatomie, SVT, human anatomy explorer.">
+<meta name="claude:search" content="Atlas 3D interactif du corps humain pour le collège, en français et en arabe : dents et formule dentaire, appareils digestif, respiratoire, circulatoire et urinaire, système nerveux, squelette, muscles. Tout tient sur un seul écran, comme une présentation. On tourne le corps, on touche un organe pour lire son rôle, on suit un trajet, on observe des images rapprochées légendées et on se teste avec un quiz. Fond sombre, organes réalistes. Anatomie, SVT, human anatomy explorer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap">
 <style>
@@ -21,48 +21,53 @@ h1,h2,h3,p{margin:0}h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;font-wei
 </head>
 <body>
 <style>
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px 10px}
-h1{font-size:clamp(21px,3.4vw,32px);line-height:1.1;font-weight:600}
-nav{display:flex;gap:8px;overflow-x:auto;padding-block:4px 12px;scrollbar-width:none}nav button{flex:none;white-space:nowrap}
-#app{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px;align-items:stretch}
-#stage{position:relative;height:min(76vh,760px);min-height:430px;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#4b2630 0,#2a151c 48%,#1d1014 100%)}
+html,body{height:100%;overflow:hidden}body{height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px;padding:10px max(12px,1.4vw);font-size:clamp(15px,.45vw + .75vh + 6px,21px);line-height:1.5}
+button{min-height:40px;padding:4px 13px}
+header{display:flex;align-items:center;gap:10px}h1{font-size:clamp(18px,2vw,28px);line-height:1.1;font-weight:600;margin-inline-end:auto}header button{flex:none}#inf{width:40px;padding:0;border-radius:50%;font-weight:600}
+.bar{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}.bar button{flex:none;white-space:nowrap;font-size:clamp(14px,.95em,18px)}
+main{display:grid;grid-template:"v v" auto "s p" minmax(0,1fr) "t p" auto / minmax(0,1fr) clamp(280px,31vw,480px);gap:8px 14px}
+#views{grid-area:v}#views button{border-color:transparent;border-bottom:3px solid var(--line);border-radius:8px 8px 0 0}#views button.on{background:#3a222b;color:var(--hot);border-bottom-color:var(--hot)}
+#stage{grid-area:s;position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#4b2630 0,#2a151c 48%,#1d1014 100%)}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#lines line{stroke:var(--soft);stroke-width:1;opacity:.75}#lines line.on{stroke:var(--hot);opacity:1;stroke-width:2}#lines circle{fill:var(--ink)}#lines circle.on{fill:var(--hot)}
-#tags button{position:absolute;top:0;min-height:0;padding:4px 2px;border:0;border-radius:6px;font-size:13px;line-height:1.2;max-width:31%;text-shadow:0 0 5px #1d1014,0 0 5px #1d1014,0 0 2px #1d1014}
+#tags button{position:absolute;top:0;min-height:0;padding:3px 2px;border:0;border-radius:6px;font-size:clamp(13px,1.15vw,18px);line-height:1.2;max-width:31%;text-shadow:0 0 5px #1d1014,0 0 5px #1d1014,0 0 2px #1d1014}
 #tags .l{left:10px;text-align:left}#tags .r{right:10px;text-align:right}#tags button.on{background:none;color:var(--hot)}
 #wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px}#wait i{display:block;height:4px;width:200px;background:var(--line);border-radius:9px;overflow:hidden}#wait i::after{content:"";display:block;height:100%;width:40%;background:var(--hot);animation:w 1.2s infinite alternate ease-in-out}@keyframes w{to{transform:translateX(150%)}}
-#tools{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px 0}#tools button{font-size:14px;padding-inline:12px}
-#jaw{display:flex;align-items:center;gap:12px;flex:1 1 220px;font-size:14px}#jaw input{flex:1;accent-color:var(--hot);height:44px}#jaw[hidden]{display:none}
-#panel{background:var(--pan);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;max-height:calc(min(76vh,760px));overflow:auto}
-#panel h2{font-size:26px}#panel .alt{color:var(--bone);font-size:18px}#panel dl{margin:0;display:grid;gap:12px}#panel dt{color:var(--hot);font-size:14px;font-weight:500}#panel dd{margin:0}
-#chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}#chips button{font-size:14px;padding:4px 11px;min-height:44px}
-.row{display:flex;gap:8px;flex-wrap:wrap}.prog{font-size:14px;color:var(--soft)}
-@media(max-width:860px){#app{grid-template-columns:minmax(0,1fr);gap:12px}#stage{height:58vh;min-height:400px}#panel{max-height:none;padding:16px}}
-</style>
-<div class="wrap">
-<header><h1 id="ttl">Atlas du corps humain</h1><button id="lang" lang="ar">عربي</button></header>
-<nav id="nav" aria-label="Appareils"></nav>
-<div id="app">
- <div><div id="stage"><svg id="lines" aria-hidden="true"></svg><div id="tags"></div><div id="wait"><span id="waitT">Chargement du modèle 3D</span><i></i></div></div>
- <div id="tools"></div></div>
- <section id="panel" aria-live="polite"></section>
-</div></div>
-
-<style>
-#more{background:#321b23;margin-top:34px;padding-block:clamp(30px,5vw,60px)}
-#more .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:18px}
-#more figure{margin:0}#more figure svg{display:block;width:100%;max-width:560px;margin:auto;direction:ltr}
-#more svg text{font:500 14px "Readex Pro",Tahoma,sans-serif;fill:var(--ink)}#more .side{display:grid;gap:14px;align-content:center}
-#more .side ol,#more .side ul{margin:0;padding-inline-start:1.3em;display:grid;gap:8px}#more .side li::marker{color:var(--hot);font-weight:600}
+#tools{grid-area:t;align-items:center}
+#jaw{display:flex;align-items:center;gap:10px;flex:1 0 210px;font-size:14px;white-space:nowrap}#jaw input{flex:1;accent-color:var(--hot);height:40px}
+#panel{grid-area:p;background:var(--pan);border-radius:16px;padding:clamp(12px,1.5vw,24px);display:flex;flex-direction:column;gap:.7em;overflow:auto}
+#panel h2{font-size:1.5em}#panel .alt{color:var(--bone);font-size:1.1em}#panel dl{margin:0;display:grid;gap:.6em}#panel dt{color:var(--hot);font-size:.86em;font-weight:500}#panel dd{margin:0}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}#chips button{font-size:clamp(14px,.84em,17px);padding:2px 10px;min-height:38px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.prog{font-size:.88em;color:var(--soft)}
+#more{grid-area:2/1/4/3;background:#321b23;border-radius:16px;padding:clamp(10px,1.6vw,26px);display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1.25fr) minmax(0,1fr);gap:8px clamp(14px,3vw,48px)}
+#more[hidden],#stage[hidden],#panel[hidden],#tools[hidden],#info[hidden],#jaw[hidden]{display:none}
+#mt{grid-column:1/3;font-size:clamp(18px,1.9vw,30px)}
+#fig{margin:0;container-type:size}#fig>div:not(.pic){height:100%}#fig svg{display:block;width:100%;height:100%;direction:ltr}
+#more svg text{font:500 14px "Readex Pro",Tahoma,sans-serif;fill:var(--ink)}
+.pic{position:relative;direction:ltr;width:min(100cqw,133.3cqh);margin:auto;top:50%;transform:translateY(-50%)}.pic img{display:block;width:100%;border-radius:12px}.pic b{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:#1a0e12;border:2px solid var(--bone);display:grid;place-content:center;font-size:14px;font-weight:600;line-height:1}
+#side{display:flex;flex-direction:column;gap:.7em;overflow:auto}#side>:first-child{margin-top:auto}#side>:last-child{margin-bottom:auto}
+#side ol,#side ul{margin-block:0;padding-inline-start:1.3em;display:grid;gap:.4em}#side li::marker{color:var(--hot);font-weight:600}#side strong{font-weight:600;color:var(--bone)}#side small{font-size:13px;color:var(--soft)}
 .flow{stroke-dasharray:5 11;stroke-linecap:round;animation:f 1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}
 .ld{stroke:var(--soft);stroke-width:1;fill:none}
-.fd{display:flex;flex-wrap:wrap;gap:6px 18px;direction:ltr;align-items:center;font-size:20px}.fd span{display:inline-flex;align-items:center;gap:7px;font-weight:500}.fd b{display:inline-grid;text-align:center;line-height:1.3;font-weight:500}.fd b i{font-style:normal;border-bottom:2px solid currentColor;padding-inline:5px}
-#photo{margin-top:clamp(36px,5vw,64px)}#photo[hidden]{display:none}.pic{position:relative;direction:ltr}.pic img{display:block;width:100%;border-radius:14px}.pic b{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:#1a0e12;border:2px solid var(--bone);display:grid;place-content:center;font-size:14px;font-weight:600;line-height:1}#more strong{font-weight:600;color:var(--bone)}figcaption{font-size:13px;color:var(--soft);margin-top:8px}
-footer{padding-block:24px 40px;font-size:13px;color:var(--soft)}footer a{color:var(--bone)}
-@media(max-width:760px){#more .g{grid-template-columns:minmax(0,1fr)}}
+.fd{display:flex;flex-wrap:wrap;gap:4px 18px;direction:ltr;align-items:center;font-size:1.25em}.fd span{display:inline-flex;align-items:center;gap:7px;font-weight:500}.fd b{display:inline-grid;text-align:center;line-height:1.3;font-weight:500}.fd b i{font-style:normal;border-bottom:2px solid currentColor;padding-inline:5px}
+#info{position:fixed;inset:0;z-index:9;background:#1a0e12e6;display:grid;place-content:center;padding:20px}#info div{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:560px;display:grid;gap:12px;font-size:15px}#info a{color:var(--bone)}
+@media(max-width:700px) and (orientation:portrait){
+body{gap:6px;padding:8px 10px}main{grid-template:"v" auto "s" minmax(0,1fr) "t" auto "p" minmax(0,auto) / minmax(0,1fr);gap:6px}
+#panel{max-height:36dvh;height:36dvh;padding:10px 12px;gap:6px;line-height:1.42}#panel .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}#panel h2{font-size:20px}#panel .alt{font-size:16px}#panel dl{gap:4px}
+#chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:none;position:sticky;bottom:-10px;margin-inline:-12px;padding:6px 12px;background:var(--pan)}#chips button{flex:none}
+#more{grid-area:2/1/5/2;grid-template:auto minmax(36%,1fr) auto/minmax(0,1fr);padding:10px 12px;gap:6px}#mt{grid-column:1}#side{line-height:1.42;gap:6px}}
+@media(max-height:480px){body{grid-template-rows:auto minmax(0,1fr);grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:5px 10px}header{order:0}h1{font-size:16px}#nav{order:0}main{grid-column:1/3;gap:4px 10px}button{min-height:34px}#panel{padding:8px 12px;line-height:1.35;gap:4px}#panel .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}#panel h2{font-size:18px}#chips{flex-wrap:nowrap;overflow-x:auto;flex:none;scrollbar-width:none}#chips button{flex:none;min-height:32px}#side{line-height:1.35;gap:5px}#mt{font-size:17px}}
 </style>
-<section id="more"><div class="wrap"><h2 id="mt"></h2><div class="g"><figure id="fig"></figure><div class="side" id="side"></div></div><div id="photo"></div></div></section>
-<footer><div class="wrap"><p id="foot1"></p><p dir="ltr">BodyParts3D, © 2008 Life Science Integrated Database Center, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>. <span id="foot2"></span></p></div></footer>
+<header><h1 id="ttl">Atlas du corps humain</h1><button id="inf" aria-label="Sources">i</button><button id="lang" lang="ar">عربي</button></header>
+<nav id="nav" class="bar" aria-label="Appareils"></nav>
+<main>
+ <div id="views" class="bar"></div>
+ <div id="stage"><svg id="lines" aria-hidden="true"></svg><div id="tags"></div><div id="wait"><span id="waitT">Chargement du modèle 3D</span><i></i></div></div>
+ <div id="tools" class="bar"></div>
+ <section id="panel" aria-live="polite"></section>
+ <section id="more" hidden><h2 id="mt"></h2><figure id="fig"></figure><div id="side"></div></section>
+</main>
+<div id="info" hidden><div role="dialog" aria-label="Sources"><p id="foot1"></p><p dir="ltr">BodyParts3D, © 2008 Life Science Integrated Database Center, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 Japan</a>. <span id="foot2"></span></p><button id="infX" class="on">OK</button></div></div>
 
 <script>
 /**
@@ -1277,7 +1282,7 @@ const SYS=[
  mollet:b(['Mollet','عضلة الساق (الربلة)'],'m_mollet','#b54e44',['À l’arrière de la jambe, terminé par le tendon d’Achille.','خلف الساق، تنتهي بوتر أخيل.'],['Se mettre sur la pointe des pieds, marcher, sauter.','الوقوف على أطراف الأصابع والمشي والقفز.'],[72,10,320]),
  jambe:b(['Jambier antérieur','الظنبوبية الأمامية'],'m_jambe','#d0705c',['À l’avant de la jambe.','في الجهة الأمامية للساق.'],['Relever le pied.','رفع القدم.'],[-95,-95,270])}})()}
 ];
-const UI={title:['Atlas du corps humain','أطلس جسم الإنسان'],role:['Rôle','الدور'],shape:['Forme et position','الشكل والموقع'],count:['Nombre','العدد'],path:['Suivre le trajet','تتبع المسار'],stop:['Arrêter','إيقاف'],next:['Suivant','التالي'],prev:['Précédent','السابق'],
+const UI={v3d:['Modèle 3D','نموذج 3D'],vsch:['Schéma','رسم تفسيري'],vpho:['Vue de près','صورة عن قرب'],title:['Atlas du corps humain','أطلس جسم الإنسان'],role:['Rôle','الدور'],shape:['Forme et position','الشكل والموقع'],count:['Nombre','العدد'],path:['Suivre le trajet','تتبع المسار'],stop:['Arrêter','إيقاف'],next:['Suivant','التالي'],prev:['Précédent','السابق'],
 names:['Noms','الأسماء'],iso:['Isoler','عزل'],front:['Face','أمام'],back:['Dos','خلف'],side:['Profil','جانب'],quiz:['Quiz','اختبار'],open:['Ouvrir la bouche','فتح الفم'],find:['Touche sur le modèle :','المس على النموذج:'],good:['Bravo !','أحسنت!'],bad:['Non, c’est','لا، هذا'],score:['Résultat','النتيجة'],again:['Recommencer','إعادة'],quit:['Quitter le quiz','الخروج من الاختبار'],see:['Montrer la réponse','إظهار الجواب'],rot:['Tu peux tourner et zoomer.','يمكنك التدوير والتقريب.'],step:['Étape','المرحلة'],all:['Vue d’ensemble','نظرة عامة'],wait:['Chargement du modèle 3D','تحميل النموذج ثلاثي الأبعاد'],
 foot1:['Certaines parties (langue, pharynx, glandes salivaires, dents de sagesse, moelle épinière, urètre, vaisseaux et nerfs des bras et des jambes) sont des dessins simplifiés : leur forme réelle est plus complexe.','بعض الأجزاء (اللسان والبلعوم والغدد اللعابية وأضراس العقل والنخاع الشوكي والإحليل وأوعية وأعصاب الأطراف) رسوم مبسطة: شكلها الحقيقي أكثر تعقيداً.'],photo:['Image d’illustration créée par IA, couleurs artificielles.','صورة توضيحية منجزة بالذكاء الاصطناعي، الألوان اصطناعية.'],foot2:['Modèles simplifiés et recoloriés.','نماذج مبسطة ومعاد تلوينها.'],err:['Ce navigateur ne peut pas afficher la 3D. Les textes et schémas restent disponibles.','هذا المتصفح لا يعرض النموذج ثلاثي الأبعاد. تبقى النصوص والرسوم متاحة.']};
 
@@ -1308,7 +1313,7 @@ const arr=(d,c,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w
 const li=(T,a,o='ul')=>`<${o}>${a.map(x=>`<li>${T(x)}</li>`).join('')}</${o}>`;
 const RED='#f0574d',BLUE='#5b8be0';
 const SCH={
-dents:{t:['La formule dentaire','الصيغة السنية'],draw(F,D,T){
+dents:{t:['La formule dentaire','الصيغة السنية'],k:['Formule dentaire','الصيغة السنية'],draw(F,D,T){
   const C={I:'#f7f0de',C:'#f0b54a',P:'#6fc0ab',M:'#e27a68'},N={I:['Incisives','القواطع'],C:['Canines','الأنياب'],P:['Prémolaires','الضواحك'],M:['Molaires','الأرحاء']};
   let kid=false;F.innerHTML='<div id="arc"></div>';D.innerHTML='<div class="row"><button id="ad"></button><button id="en"></button></div><div class="fd" id="fd"></div><p id="fx"></p><ul id="fl"></ul>';
   const q=s=>document.querySelector(s);q('#ad').textContent=T(['Adulte : 32 dents','البالغ: 32 سناً']);q('#en').textContent=T(['Enfant : 20 dents','الطفل: 20 سناً']);
@@ -1321,14 +1326,17 @@ dents:{t:['La formule dentaire','الصيغة السنية'],draw(F,D,T){
     q('#fx').textContent=T(['La formule compte les dents d’une demi-mâchoire : en haut la supérieure, en bas l’inférieure. On multiplie par 2 pour les deux côtés.','تعد الصيغة أسنان نصف الفم: في البسط نصف الفك العلوي وفي المقام نصف الفك السفلي. نضرب في 2 للجانبين.']);
     q('#fl').innerHTML=Object.keys(f).filter(k=>f[k]).map(k=>`<li>${T(N[k])} (${k}) : ${f[k]*4}</li>`).join('')+(kid?`<li>${T(['Les dents de lait n’ont pas de prémolaires. Elles tombent entre 6 et 12 ans environ.','لا توجد ضواحك في الأسنان اللبنية. تسقط بين 6 و12 سنة تقريباً.'])}</li>`:'');
     q('#ad').className=kid?'':'on';q('#en').className=kid?'on':''};
-  q('#ad').onclick=()=>{kid=false;draw()};q('#en').onclick=()=>{kid=true;draw()};draw();
-  F.insertAdjacentHTML('beforeend',`<h3 style="margin:26px 0 8px;text-align:center">${T(['Coupe d’une molaire','مقطع طولي لضرس'])}</h3>`+svg(330,
+  q('#ad').onclick=()=>{kid=false;draw()};q('#en').onclick=()=>{kid=true;draw()};draw();}},
+
+dents2:{t:['Coupe d’une molaire','مقطع طولي لضرس'],k:['Coupe d’une dent','مقطع السن'],draw(F,D,T){
+  F.innerHTML=svg(330,
    `<path d="M140 200H300V320H140Z" fill="#d9c69a"/><path d="M60 168Q120 150 150 172L150 320H60Z M380 168Q320 150 290 172L290 320H380Z" fill="#d9c69a"/><path d="M150 172L162 300Q180 318 196 300L206 226H234L244 300Q260 318 278 300L290 172V320H150Z" fill="#d9c69a"/><path d="M60 168Q112 132 152 150L154 178Q112 160 60 190Z M380 168Q328 132 288 150L286 178Q328 160 380 190Z" fill="#d1707a"/>
    <path d="M152 150C146 190 156 250 168 296Q180 312 190 294C198 262 204 226 220 224C236 226 242 262 250 294Q260 312 272 296C284 250 294 190 288 150Z" fill="#ecd59a"/><path d="M152 150C136 100 142 58 166 46Q184 40 196 56Q220 70 244 56Q256 40 274 46C298 58 304 100 288 150Z" fill="#fffaf0"/>
    <path d="M160 152C150 110 156 80 174 72Q188 70 198 80Q220 90 242 80Q252 70 266 72C284 80 290 110 280 152Z" fill="#ecd59a"/><path d="M184 110Q196 100 206 112Q220 118 234 112Q244 100 256 110C264 140 262 180 264 286Q260 292 257 284C250 230 246 200 220 198C194 200 190 230 183 284Q180 292 176 286C178 180 176 140 184 110Z" fill="#d9534f"/>
    <path d="M180 320V290Q182 200 200 130M260 320V290Q258 200 240 130" fill="none" stroke="#ffd45c" stroke-width="3"/>`
    +ld(92,40,158,66)+tx(88,45,T(['Émail','الميناء']),'end')+ld(92,92,164,110)+tx(88,97,T(['Ivoire','العاج']),'end')+ld(92,140,112,156)+tx(88,138,T(['Gencive','اللثة']),'end')
-   +ld(348,60,232,124)+tx(352,65,T(['Pulpe','اللب']))+ld(348,118,243,150)+tx(352,118,T(['Nerf et','عصب']))+tx(352,135,T(['vaisseaux','وأوعية']))+tx(340,296,T(['Os','العظم']),'middle','#3a2417')+tx(105,250,T(['Os','العظم']),'middle','#3a2417')+tx(220,30,T(['Couronne','التاج']),'middle','#ff9276')+`<path d="M312 236L262 246" stroke="#3a2417"/>`+tx(315,240,T(['Racine','الجذر']),'start','#3a2417')))}},
+   +ld(348,60,232,124)+tx(352,65,T(['Pulpe','اللب']))+ld(348,118,243,150)+tx(352,118,T(['Nerf et','عصب']))+tx(352,135,T(['vaisseaux','وأوعية']))+tx(340,296,T(['Os','العظم']),'middle','#3a2417')+tx(105,250,T(['Os','العظم']),'middle','#3a2417')+tx(220,30,T(['Couronne','التاج']),'middle','#ff9276')+`<path d="M312 236L262 246" stroke="#3a2417"/>`+tx(315,240,T(['Racine','الجذر']),'start','#3a2417'));
+  D.innerHTML=li(T,[['Émail : couche blanche très dure, qui protège la couronne.','الميناء: طبقة بيضاء صلبة جداً تحمي التاج.'],['Ivoire (dentine) : matière dure sous l’émail. Elle forme la plus grande partie de la dent.','العاج: مادة صلبة تحت الميناء، تكون الجزء الأكبر من السن.'],['Pulpe : partie molle et vivante, au centre.','اللب: الجزء الرخو الحي في الوسط.'],['Nerf et vaisseaux : ils rendent la dent sensible et la nourrissent.','العصب والأوعية: تجعل السن حساسة وتغذيها.'],['Racine : partie fixée dans l’os de la mâchoire.','الجذر: الجزء المثبت في عظم الفك.']])+`<p>${T(['La carie commence dans l’émail. Elle fait mal quand elle approche de la pulpe.','يبدأ التسوس في الميناء، ويسبب الألم عندما يقترب من اللب.'])}</p>`}},
 
 digestif:{t:['L’absorption intestinale','الامتصاص المعوي'],draw(F,D,T){
   const v=x=>`<path d="M${x-44} 270V120Q${x-44} 60 ${x} 60Q${x+44} 60 ${x+44} 120V270Z" fill="#e8a08f"/><path d="M${x-30} 270V122Q${x-30} 76 ${x} 76Q${x+30} 76 ${x+30} 122V270Z" fill="#a9574f"/><path d="M${x-18} 290V128Q${x-18} 96 ${x} 96" fill="none" stroke="${RED}" stroke-width="5"/><path d="M${x} 96Q${x+18} 96 ${x+18} 128V290" fill="none" stroke="${BLUE}" stroke-width="5"/><path d="M${x} 290V128" stroke="#f3d98b" stroke-width="6" stroke-linecap="round"/>`;
@@ -1393,11 +1401,11 @@ const MAN={"skin":[0,10002,0,20000],"maxillaire":[10002,2501,20000,4996],"mandib
 <script>
 {
 const $=s=>document.querySelector(s),el=(t,h,f)=>{const e=document.createElement(t);e.innerHTML=h;if(f)e.onclick=f;return e};
-let L=0,S=SYS[0],sel=null,names=true,iso=false,tour=-1,quiz=null,timer=0,jaw=0;
+let L=0,S=SYS[0],sel=null,names=true,iso=false,tour=-1,quiz=null,timer=0,jaw=0,V='3d';
 const T=a=>a[L],org=k=>S.o[k],nm=(k,l=L)=>(S.id==='corps'?SYS.find(s=>s.id===k):org(k)).n[l];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const stage=$('#stage'),lines=$('#lines'),tags=$('#tags');
-let R,scene,cam,ctl,mesh={},dirty=true,tw=null,ok=false;
+let built='',R,scene,cam,ctl,mesh={},dirty=true,tw=null,ok=false;
 
 /* ---------- 3D ---------- */
 async function load(){
@@ -1429,7 +1437,7 @@ async function init(){
   let d=null;R.domElement.addEventListener('pointerdown',e=>d=[e.clientX,e.clientY]);
   R.domElement.addEventListener('pointerup',e=>{if(d&&Math.hypot(e.clientX-d[0],e.clientY-d[1])<7)pick(e);d=null});
   apply();fit(false);loop()}
-function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();lines.setAttribute('viewBox',`0 0 ${w} ${h}`);if(ok)fit(false);dirty=true}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();lines.setAttribute('viewBox',`0 0 ${w} ${h}`);built='';if(ok)fit(false);dirty=true}
 const keyOf=id=>Object.keys(S.o).find(k=>org(k).m.includes(id));
 function pick(e){const b=R.domElement.getBoundingClientRect(),r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);
   const solid=Object.values(mesh).filter(m=>m.visible&&keyOf(m.name));
@@ -1456,7 +1464,6 @@ function anchors(){const out=[],vz=cam.position.clone().sub(ctl.target).normaliz
       else{const m=mesh[o.m[0]],p=m.geometry.attributes.position,c=box([o.m[0]]).getCenter(new THREE.Vector3()).sub(m.position);let sx=0,n=0,v=new THREE.Vector3();for(let i=0;i<p.count;i++)if(p.getX(i)>=c.x){sx+=p.getX(i);n++}c.x=sx/n;if(S.id==='dents'&&/s_s$/.test(o.m[0]))c.y-=8;
         let best=1e9;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const q=(v.x-c.x)**2+(v.y-c.y)**2+.2*(v.z-c.z)**2-v.z*8;if(q<best){best=q;o.A=v.clone()}}o.M=m}}
     const w=o.A.clone();if(o.M)o.M.localToWorld(w);out.push([k,w])}return out}
-let built='';
 function label(){const on=names&&!quiz;if(!on){if(built){tags.innerHTML=lines.innerHTML=built=''}return}
   const W=stage.clientWidth,H=stage.clientHeight,A=anchors().map(([k,w])=>{w.project(cam);return{k,x:(w.x+1)/2*W,y:(1-w.y)/2*H,vis:w.x>-1&&w.x<1&&w.y>-1&&w.y<1&&w.z<1}});
   const sig=S.id+L+sel+A.map(a=>a.k);if(sig!==built){built=sig;tags.innerHTML='';lines.innerHTML='';for(const a of A){const b=el('button','',()=>S.id==='corps'?go(a.k):select(a.k===sel?null:a.k));b.textContent=nm(a.k);if(a.k===sel)b.className='on';b.id='t-'+a.k;tags.append(b);lines.insertAdjacentHTML('beforeend',`<line id="l-${a.k}" class="${a.k===sel?'on':''}"/><circle id="c-${a.k}" r="3" class="${a.k===sel?'on':''}"/>`)}
@@ -1473,46 +1480,60 @@ function loop(now=0){requestAnimationFrame(loop);const dt=Math.min(50,now-last);
   ctl.update();
   if(!calm&&S.breath){const q=(1-Math.cos(now/4200*Math.PI*2))/2;for(const id of['poumonD','poumonG','bronches'])about(mesh[id],[1+.05*q,1+.07*q,1+.06*q],0,1345,90);about(mesh.diaphragme,[1+.02*q,1-.07*q,1],0,1090,90);dirty=true}
   if(!calm&&S.beat){const q=(now%860)/860,s=1-.06*Math.exp(-((q-.2)**2)/.006)-.03*Math.exp(-((q-.42)**2)/.004);for(const id of['coeur','coronaires'])about(mesh[id],[s,s,s],20,1260,115);dirty=true}
-  if(dirty){dirty=false;R.render(scene,cam);label()}}
+  if(dirty&&stage.clientWidth){dirty=false;R.render(scene,cam);label()}}
 function setJaw(v){jaw=v;for(const id in mesh)if(mesh[id].position.y===1500)mesh[id].rotation.x=S.jaw?v*.0052:0;dirty=true}
 
 /* ---------- interface ---------- */
 function select(k,keep){sel=k;if(!k)iso=false;if(!keep&&tour>=0)endTour();apply();fit();panel();tools()}
-function go(id){const s=SYS.find(s=>s.id===id)||SYS[0];endTour();quiz=null;sel=null;iso=false;S=s;if(ok){for(const m of Object.values(mesh)){if(m.position.y!==1500){m.scale.set(1,1,1);m.position.set(0,0,0)}}setJaw(S.jaw?jaw||30:0);apply();tw=null;fit(false)}
-  history.replaceState(null,'','#'+s.id);all();$('#nav .on')?.scrollIntoView({block:'nearest',inline:'center'})}
+function go(id){const s=SYS.find(s=>s.id===id)||SYS[0];endTour();quiz=null;sel=null;iso=false;V='3d';S=s;if(ok){for(const m of Object.values(mesh)){if(m.position.y!==1500){m.scale.set(1,1,1);m.position.set(0,0,0)}}setJaw(S.jaw?jaw||30:0);apply();tw=null;fit(false)}
+  history.replaceState(null,'','#'+s.id);all();center($('#nav .on'))}
 function endTour(){clearInterval(timer);tour=-1}
 function stepTo(i){const t=S.t;if(i>=t.length){endTour();select(null);return}tour=Math.max(0,i);select(t[tour],true)}
+const center=e=>{if(!e)return;const p=e.parentNode,a=e.getBoundingClientRect(),b=p.getBoundingClientRect();p.scrollLeft+=a.left+a.width/2-b.left-b.width/2};
+// réduit le texte juste assez pour qu'il tienne sans défiler (13 px au minimum)
+function shrink(e){if(!e.clientHeight)return;e.style.fontSize='';let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollHeight>e.clientHeight+1&&s>13){s-=.5;e.style.fontSize=s+'px'}}
+const refit=()=>{shrink($('#panel'));shrink($('#side'))};
+function tabs(){const s=SCH[S.id],t=[['3d',UI.v3d]];if(s)t.push(['sch',s.k||UI.vsch]);if(SCH[S.id+'2'])t.push(['sch2',SCH[S.id+'2'].k]);if(PHOTOS[S.id])t.push(['pho',UI.vpho]);if(S.id!=='corps')t.push(['quiz',UI.quiz]);return t}
+function show(v){const was=V;V=v;if(v==='quiz'){if(!quiz)startQuiz()}else if(quiz){quiz=null;select(null)}else if(v!=='3d'&&tour>=0){endTour();select(null)}
+  const n=$('#views');n.innerHTML='';n.dir=L?'rtl':'ltr';for(const [k,x] of tabs()){const b=el('button',T(x),()=>show(k));b.setAttribute('aria-pressed',k===V);if(k===V)b.className='on';n.append(b)}
+  const flat=!['3d','quiz'].includes(V),m=$('#more');m.hidden=!flat;stage.hidden=$('#tools').hidden=$('#panel').hidden=flat;m.dir=L?'rtl':'ltr';
+  if(flat){if(V==='pho'){const P=PHOTOS[S.id];$('#mt').textContent=T(P.t);$('#fig').innerHTML=`<div class="pic"><img src="${(window.IMG||{})[P.f]||P.f}" alt="${T(P.t)}">${P.l.map((p,i)=>`<b style="left:${p[0]}%;top:${p[1]}%">${i+1}</b>`).join('')}</div>`;$('#side').innerHTML=`<ol>${P.l.map(p=>`<li><strong>${T(p[2])}</strong><br>${T(p[3])}</li>`).join('')}</ol>${P.n?`<p>${T(P.n)}</p>`:''}<small>${T(UI.photo)}</small>`}
+    else{const d=SCH[S.id+(V==='sch2'?'2':'')];$('#mt').textContent=T(d.t);d.draw($('#fig'),$('#side'),T,L)}$('#side').scrollTop=0}
+  center($('#views .on'));refit();
+  dirty=true}
 function play(){if(tour>=0){endTour();select(null);return}quiz=null;stepTo(0)}
 function tools(){const t=$('#tools');t.innerHTML='';const b=(x,f,on)=>{const e=el('button',T(UI[x]),f);if(on!=null)e.setAttribute('aria-pressed',on);t.append(e)};
-  if(S.t&&!quiz)b(tour>=0?'stop':'path',play);if(S.id!=='corps')b('quiz',()=>quiz?(quiz=null,select(null)):startQuiz(),!!quiz);
+  if(S.t&&!quiz)b(tour>=0?'stop':'path',play);
   if(!quiz)b('names',()=>{names=!names;dirty=true;tools()},names);if(sel)b('iso',()=>{iso=!iso;apply();tools()},iso);if(sel&&!quiz)b('all',()=>select(null));
   const v=(x,d)=>b(x,()=>fit(true,new THREE.Vector3(...d).normalize()));if(ok){v('front',[0,.04,1]);v('side',[1,.04,.02]);v('back',[0,.04,-1])}
-  if(S.jaw){const l=el('label',`<span>${T(UI.open)}</span><input type="range" id="jawR" min="0" max="80" value="${jaw}">`);l.id='jaw';l.querySelector('input').oninput=e=>setJaw(+e.target.value);t.append(l)}}
-function panel(){const p=$('#panel');p.innerHTML='';p.dir=L?'rtl':'ltr';
+  if(S.jaw){const l=el('label',`<span>${T(UI.open)}</span><input type="range" id="jawR" min="0" max="80" value="${jaw}">`);l.id='jaw';l.querySelector('input').oninput=e=>setJaw(+e.target.value);t.prepend(l)}}
+function panel(){fillPanel();shrink($('#panel'))}
+function fillPanel(){const p=$('#panel');p.innerHTML='';p.dir=L?'rtl':'ltr';
   if(quiz)return quizPanel(p);
   if(sel){const o=org(sel);if(tour>=0)p.append(el('p',`${T(UI.step)} <bdi dir="ltr">${tour+1} / ${S.t.length}</bdi>`)),p.lastChild.className='prog';
-    p.append(el('div',`<h2>${o.n[L]}</h2><p class="alt"><bdi>${o.n[1-L]}</bdi></p>`));const d=(k,v)=>v?`<div><dt>${T(UI[k])}</dt><dd>${T(v)}</dd></div>`:'';
+    p.append(el('div',`<h2>${o.n[L]}</h2><p class="alt"><bdi>${o.n[1-L]}</bdi></p>`));p.lastChild.className='hd';p.scrollTop=0;const d=(k,v)=>v?`<div><dt>${T(UI[k])}</dt><dd>${T(v)}</dd></div>`:'';
     p.append(el('dl',d('role',o.r)+d('count',o.q)+d('shape',o.d)));
     if(tour>=0){const r=el('div','');r.className='row';if(tour)r.append(el('button',T(UI.prev),()=>stepTo(tour-1)));const n=el('button',T(UI.next),()=>stepTo(tour+1));n.className='on';r.append(n);p.append(r)}}
-  else p.append(el('div',`<h2>${S.n[L]}</h2><p class="alt"><bdi>${S.n[1-L]}</bdi></p>`),el('p',T(S.p)));
+  else p.append(el('div',`<h2>${S.n[L]}</h2><p class="alt"><bdi>${S.n[1-L]}</bdi></p>`),el('p',T(S.p))),p.firstChild.className='hd';
   const c=el('div','');c.id='chips';if(tour<0)for(const k in S.o){const b=el('button',nm(k),()=>S.id==='corps'?go(k):select(k===sel?null:k));if(k===sel)b.className='on';c.append(b)}p.append(c)}
 function startQuiz(){endTour();const k=Object.keys(S.o).sort(()=>Math.random()-.5).slice(0,8);quiz={k,i:0,s:0,msg:'',done:false};sel=null;iso=false;apply();fit();panel();tools();dirty=true}
 function answer(k){if(quiz.done||quiz.i>=quiz.k.length)return;const good=quiz.k[quiz.i];quiz.done=true;if(k===good)quiz.s++;quiz.msg=k===good?`<b style="color:#9be0b4">${T(UI.good)}</b>`:k?`<b style="color:var(--hot)">${T(UI.bad)} : ${nm(k)}</b>`:'';sel=good;apply();fit();panel()}
-function quizPanel(p){const q=quiz,n=q.k.length;if(q.i>=n){p.append(el('h2',`${T(UI.score)} : <bdi dir="ltr">${q.s} / ${n}</bdi>`));const r=el('div','');r.className='row';const a=el('button',T(UI.again),startQuiz);a.className='on';r.append(a,el('button',T(UI.quit),()=>{quiz=null;select(null)}));p.append(r);return}
+function quizPanel(p){const q=quiz,n=q.k.length;if(q.i>=n){p.append(el('h2',`${T(UI.score)} : <bdi dir="ltr">${q.s} / ${n}</bdi>`));const r=el('div','');r.className='row';const a=el('button',T(UI.again),startQuiz);a.className='on';r.append(a,el('button',T(UI.quit),()=>show('3d')));p.append(r);return}
   const k=q.k[q.i];p.append(el('p',`<bdi dir="ltr">${q.i+1} / ${n}</bdi>`),el('p',T(UI.find)),el('h2',nm(k)));p.firstChild.className='prog';
   if(!q.done){p.append(el('p',T(UI.rot)),el('button',T(UI.see),()=>answer(null)));return}
   p.append(el('p',q.msg),el('p',T(org(k).r)));const b=el('button',T(UI.next),()=>{q.i++;q.done=false;q.msg='';sel=null;apply();fit();panel()});b.className='on';p.append(b)}
 function nav(){const n=$('#nav');n.innerHTML='';n.dir=L?'rtl':'ltr';for(const s of SYS){const b=el('button',s.n[L],()=>go(s.id));if(s===S)b.className='on',b.setAttribute('aria-current','page');n.append(b)}}
-function all(){nav();panel();tools();const m=$('#more'),d=SCH[S.id];m.hidden=!d;if(d){m.dir=L?'rtl':'ltr';$('#mt').textContent=T(d.t);d.draw($('#fig'),$('#side'),T,L)}
-  const P=PHOTOS[S.id],z=$('#photo');z.hidden=!P;z.innerHTML=P?`<h2>${T(P.t)}</h2><div class="g"><figure><div class="pic"><img src="${(window.IMG||{})[P.f]||P.f}" alt="${T(P.t)}">${P.l.map((p,i)=>`<b style="left:${p[0]}%;top:${p[1]}%">${i+1}</b>`).join('')}</div><figcaption>${T(UI.photo)}</figcaption></figure><div class="side"><ol>${P.l.map(p=>`<li><strong>${T(p[2])}</strong><br>${T(p[3])}</li>`).join('')}</ol>${P.n?`<p>${T(P.n)}</p>`:''}</div></div>`:'';
-  document.documentElement.lang=L?'ar':'fr';$('#ttl').textContent=T(UI.title);$('header').dir=$('footer').dir=L?'rtl':'ltr';$('#lang').textContent=L?'Français':'عربي';$('#lang').lang=L?'fr':'ar';$('#foot1').textContent=T(UI.foot1);$('#foot2').textContent=T(UI.foot2);if($('#waitT')&&!failed)$('#waitT').textContent=T(UI.wait);dirty=true}
+function all(){nav();panel();tools();show(tabs().some(t=>t[0]===V)?V:'3d');
+  document.documentElement.lang=L?'ar':'fr';$('#ttl').textContent=T(UI.title);$('header').dir=$('#info').dir=L?'rtl':'ltr';$('#lang').textContent=L?'Français':'عربي';$('#lang').lang=L?'fr':'ar';$('#foot1').textContent=T(UI.foot1);$('#foot2').textContent=T(UI.foot2);if($('#waitT')&&!failed)$('#waitT').textContent=T(UI.wait);dirty=true}
 let failed=false;
+$('#inf').onclick=()=>$('#info').hidden=false;$('#infX').onclick=()=>$('#info').hidden=true;$('#info').onclick=e=>{if(e.target.id==='info')e.target.hidden=true};
 $('#lang').onclick=()=>{L=1-L;try{localStorage.setItem('atlas-l',L)}catch{}all()};
+addEventListener('resize',refit);document.fonts?.ready.then(refit);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==S.id&&SYS.some(s=>s.id===h))go(h)});
 try{L=+localStorage.getItem('atlas-l')===1?1:0}catch{}
 S=SYS.find(s=>s.id===location.hash.slice(1))||SYS[0];all();
 init().then(()=>{setJaw(S.jaw?30:0);all()}).catch(e=>{console.error(e);failed=true;if($('#wait'))$('#wait').innerHTML=`<span style="max-width:30ch">${T(UI.err)}</span>`});
-window.__atlas={go,select,play,startQuiz,get sel(){return sel}};
+window.__atlas={go,show,select,play,startQuiz,get sel(){return sel}};
 }
 
 </script>
